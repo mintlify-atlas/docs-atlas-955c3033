@@ -1,14 +1,14 @@
 ---
-title: "Skills Page: Interactive Pentagram Visualization"
+title: "The Craft Skills Page: Interactive Pentagram Visualization"
 sidebarTitle: "Skills"
-description: "The Skills page displays a pentagram SVG with five vertex hotspots. Hovering each vertex reveals a discipline panel with name, subtitle, and tool descriptions."
+description: "The Skills page shows a pentagram SVG with five interactive hotspots. Hovering a vertex reveals a discipline panel with its name, subtitle, and tools."
 ---
 
 The Skills page forgoes a conventional list of progress bars in favour of an interactive pentagram — the five points of the star map to five magical disciplines, each one a school of front-end and full-stack sorcery. Hovering a vertex highlights the node and populates a detail panel on the left with the discipline's name, subtitle, and associated tools.
 
 ## The Five Disciplines
 
-The `skills` array in `Skills.js` defines each discipline as an object. The full dataset from the source is:
+The `skills` array in `assets/Skills.js` defines each discipline as an object. The full dataset from the source is:
 
 <CardGroup cols={1}>
   <Card title="Divination — Analytics & Data" icon="chart-line">
@@ -50,7 +50,7 @@ The `skills` array in `Skills.js` defines each discipline as an object. The full
 
 ## Interaction Model
 
-State is managed with a single `useState<string | null>(null)` called `activeSkill`. The interactive SVG nodes use standard DOM event handlers:
+State is managed with a single `useState(null)` that tracks the currently hovered skill `id` as a string (or `null` when nothing is hovered). The interactive SVG nodes use standard DOM event handlers:
 
 ```jsx
 <g
@@ -110,10 +110,10 @@ The pentagram SVG uses `viewBox="0 0 200 200"` with `overflow-visible` to allow 
 
 ## How to Customize
 
-Edit the `skills` array at the top of `Skills.js`. Each object has `id`, `name`, `subtitle`, `description`, `x`, and `y` fields:
+Edit the `skills` array at the top of `assets/Skills.js`. Each object has `id`, `name`, `subtitle`, `description`, `x`, and `y` fields:
 
 ```js
-// Skills.js
+// assets/Skills.js
 const skills = [
   {
     id: "divination",

@@ -15,7 +15,7 @@ The `Layout` component is the invisible scaffolding that holds every page of *Th
     Two `fixed`, `pointer-events-none` circles sit at `z-0` behind all content. The first is a teal (`bg-spell/5`) blob at the top-left, animated with `animate-pulse-glow`. The second is a `bg-midnight-lighter` blob at the bottom-right. Both are blurred with `blur-[120px]` / `blur-[100px]` to create the soft, supernatural atmosphere of the grimoire.
   </Card>
   <Card title="CursorTrail" icon="wand-magic-sparkles">
-    The `<CursorTrail />` component is rendered above the blobs but below all page content at `z-[9999]`. It attaches to `window` mouse events and renders a particle overlay on a `fixed` canvas with `pointer-events-none` so it never interferes with clicks.
+    The `<CursorTrail />` component is rendered above the blobs but below all page content at `z-[9999]`. It attaches to `window` mouse events and renders glowing `motion.div` particles inside a `fixed`, `pointer-events-none` overlay so it never interferes with clicks.
   </Card>
   <Card title="MoonPhaseNav" icon="moon">
     The `<MoonPhaseNav />` sidebar renders as a fixed bottom bar on mobile and a fixed left-side vertical bar on desktop. It appears above the blobs but below the `<main>` content area.
@@ -52,7 +52,7 @@ The `<main>` element uses responsive padding to ensure page content is never obs
 
 ```jsx
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { Layout } from './components/Layout';
+import { L as Layout } from './components/Layout';
 import { Home } from './pages/Home';
 import { About } from './pages/About';
 

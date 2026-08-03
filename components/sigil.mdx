@@ -10,7 +10,7 @@ description: "Sigil is a reusable SVG component that renders a layered mystical 
 
 ## Visual Structure
 
-The sigil is composed of six distinct SVG elements, each with a `viewBox` of `0 0 200 200` and all drawn with `stroke="currentColor"` so they inherit the active text color:
+The sigil is composed of nine SVG elements across six visual layers, all within a `viewBox` of `0 0 200 200` and drawn with `stroke="currentColor"` so they inherit the active text color:
 
 <CardGroup cols={2}>
   <Card title="Outer Circle" icon="circle">
@@ -67,7 +67,7 @@ Every element in the sigil uses Framer Motion's `pathLength` variant system. Whe
 ## Example Usage
 
 ```jsx
-import { Sigil } from '../components/Sigil';
+import { S as Sigil } from '../components/Sigil';
 
 // Large decorative sigil with teal glow
 <Sigil size={180} className="text-spell drop-shadow-[0_0_15px_rgba(45,212,191,0.8)]" />

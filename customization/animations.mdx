@@ -1,7 +1,7 @@
 ---
-title: "Animations: Framer Motion and CSS Keyframes"
+title: "Animations: Framer Motion and CSS Keyframes in The Craft"
 sidebarTitle: "Animations"
-description: "The Craft uses Framer Motion for route transitions, interactive micro-animations, and entrance effects — plus four custom CSS keyframe animations for ambient motion."
+description: "The Craft uses Framer Motion for route transitions and entrance effects, plus four CSS keyframe animations for ambient candle and glow motion."
 ---
 
 The Craft is a living grimoire — nothing is ever quite still. Motion is layered into the experience at two levels: a JavaScript animation layer driven by Framer Motion handles interactive and entrance effects that respond to user behavior, while a CSS keyframe layer runs continuously in the background, keeping ambient elements like candle flames, glowing rings, and rotating orbs perpetually in motion. Understanding how both systems work — and where they intersect — gives you full control over the portfolio's kinetic personality.
@@ -86,36 +86,33 @@ The `y: 50` initial offset gives a sense of items rising into place rather than 
 
 ### Page Transition — Blur Fade via `PageTransition`
 
-Route changes are handled by a dedicated `PageTransition` wrapper component that blurs and fades the outgoing page out before the incoming page blurs and fades in.
+Route changes are handled by a dedicated `PageTransition` wrapper component (`components/PageTransition.js`) that blurs and fades the outgoing page out before the incoming page blurs and fades in. The component is itself a `motion.div` — `AnimatePresence` is applied by the router outlet that wraps it.
 
 ```jsx
-// PageTransition component pattern
-<AnimatePresence mode="wait">
-  <motion.div
-    key={routeKey}
-    initial={{ opacity: 0, filter: "blur(10px)", y: 20 }}
-    animate={{ opacity: 1, filter: "blur(0px)",  y: 0  }}
-    exit={{    opacity: 0, filter: "blur(10px)", y: -20 }}
-    transition={{ duration: 0.4 }}
-  >
-    {children}
-  </motion.div>
-</AnimatePresence>
+// PageTransition component — motion.div with blur-fade values
+<motion.div
+  initial={{ opacity: 0, filter: "blur(10px)", y: 20  }}
+  animate={{ opacity: 1, filter: "blur(0px)",  y: 0   }}
+  exit={{    opacity: 0, filter: "blur(10px)", y: -20 }}
+  transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+>
+  {children}
+</motion.div>
 ```
 
-`mode="wait"` ensures the exiting page fully completes its exit before the entering page begins its entrance, preventing two pages from being visible simultaneously.
+The `ease: [0.22, 1, 0.36, 1]` cubic-bezier curve produces a fast initial movement that eases into a gradual stop — the "custom ease out" feel that makes the transition feel intentional rather than mechanical. The `0.8s` duration gives the blur enough time to resolve cleanly before the user begins reading the new page.
 
 ---
 
 ### Card Hover — Scale and De-rotate
 
-Project cards enter with a slight rotation applied, which snaps to `rotate: 0` on hover alongside a gentle scale-up.
+Project cards enter with a slight rotation applied via an inline `style` prop (each card's `rotation` value from the data array). On hover the card snaps to `rotate: 0` alongside a gentle scale-up. Because the rotation is set on the style prop rather than a Framer `initial` value, the `whileHover` needs only to reset it explicitly to zero.
 
 ```jsx
 <motion.div
-  initial={{ rotate: -1 }}
-  whileHover={{ scale: 1.02, rotate: 0 }}
-  transition={{ type: "spring", stiffness: 300 }}
+  style={{ rotate: cardRotationDegrees }}  // e.g. -2, 3, -1, 4
+  whileHover={{ scale: 1.02, rotate: 0, zIndex: 10 }}
+  transition={{ duration: 0.6, delay: index * 0.2 }}
 >
   {/* project card */}
 </motion.div>
@@ -128,13 +125,12 @@ Project cards enter with a slight rotation applied, which snaps to `rotate: 0` o
 Navigation nodes on the pentagram diagram scale up on hover and emit an expanding ring that fades out.
 
 ```jsx
-// Node scale on hover
+// Node scale on hover (uses Framer Motion default spring)
 <motion.circle
   whileHover={{ scale: 1.5 }}
-  transition={{ type: "spring", stiffness: 400 }}
 />
 
-// Expanding ring pulse
+// Expanding ring pulse — only shown when node is active
 <motion.circle
   initial={{ scale: 0, opacity: 1 }}
   animate={{ scale: 2, opacity: 0 }}
@@ -157,15 +153,15 @@ Large blurred background orbs use a looping scale and opacity animation to give 
     opacity: [0.5, 0.8, 0.5],
   }}
   transition={{
-    duration: 8,
+    duration: 4,
     repeat: Infinity,
     ease: "easeInOut",
   }}
-  className="blur-[120px] bg-spell/30 rounded-full"
+  className="blur-[40px] bg-spell/20 rounded-full"
 />
 ```
 
-The array syntax `[1, 1.05, 1]` defines a three-keyframe sequence — Framer Motion interpolates between these values across the full `duration`. The blob expands 5 % and brightens to 80 % opacity before contracting back over 8 seconds.
+The array syntax `[1, 1.05, 1]` defines a three-keyframe sequence — Framer Motion interpolates between these values across the full `duration`. The blob expands 5 % and brightens to 80 % opacity before contracting back over 4 seconds.
 
 ---
 
@@ -191,17 +187,14 @@ The decorative scrying mirror element combines a full rotation with a scale puls
 
 ### `AnimatePresence mode='wait'`
 
-Three distinct UI areas use `AnimatePresence` to coordinate animated content swaps:
+Two distinct UI areas use `AnimatePresence` with `mode="wait"` to coordinate animated content swaps. In both cases `AnimatePresence` is imported from `components/CursorTrail.js` (which re-exports Framer Motion's `AnimatePresence` alongside the cursor particle system).
 
-<CardGroup cols={3}>
+<CardGroup cols={2}>
   <Card title="Testimonials" icon="quote-left">
-    Testimonial quotes swap in and out with `mode="wait"` so only one quote is rendered at a time. The exiting quote fully disappears before the next enters.
+    Testimonial quotes swap in and out with `mode="wait"` — the exiting quote fully disappears (opacity fade + blur) before the next one enters. The transition values on the inner `motion.div` use `scale` rather than `y` to give a zoom-in/zoom-out feel distinct from the page transition.
   </Card>
   <Card title="Work History Panel" icon="briefcase">
-    The detail panel for each work history entry mounts/unmounts with a controlled transition so the layout shift is animated rather than instantaneous.
-  </Card>
-  <Card title="Page-level Routes" icon="arrows-rotate">
-    The top-level `PageTransition` wrapper uses `AnimatePresence` around the router outlet to coordinate full-page blur-fade transitions between routes.
+    The detail panel for each work history entry uses `AnimatePresence mode="wait"` so the outgoing role card fully fades and blurs out before the incoming one fades and slides in. The inner `motion.div` reuses the same `blur(10px)` + `y` pattern as `PageTransition`, keeping motion language consistent.
   </Card>
 </CardGroup>
 

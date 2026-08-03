@@ -1,7 +1,7 @@
 ---
-title: "Adding New Pages to The Craft"
+title: "Adding New Pages to The Craft: A Step-by-Step Guide"
 sidebarTitle: "Adding Pages"
-description: "Extend The Craft with new portfolio pages by creating a component, registering a lazy route in main.js, and adding a moon-phase entry to MoonPhaseNav."
+description: "Extend The Craft with new portfolio pages by creating a component, registering a lazy route in main.js, and adding a moon-phase nav entry."
 ---
 
 The Craft's routing is powered by React Router v6, and every page is lazy-loaded via `React.lazy()` in `assets/main.js`. Adding a new page requires four coordinated changes: write the component, register a lazy import, declare a route, and optionally add a navigation entry so visitors can reach it from the moon-phase rail. The steps below walk through each one in order.
@@ -36,18 +36,18 @@ The Craft's routing is powered by React Router v6, and every page is lazy-loaded
   </Step>
 
   <Step title="Add a lazy import to main.js">
-    Open `assets/main.js` and find the block where the other pages are lazily imported. Add your new component using the same pattern:
+    Open `assets/main.js` and find the block where the other pages are lazily imported — you will see nine existing `React.lazy` calls, one for each current page. Add your new component immediately after the last one, using the same pattern:
 
-    ```jsx
+    ```js
     const Gallery = React.lazy(() =>
       import('./Gallery.js').then(m => ({ default: m.Gallery }))
     );
     ```
 
-    The `.then(m => ({ default: m.Gallery }))` transform is required because The Craft uses **named exports** (e.g. `export function Gallery()`) rather than default exports. `React.lazy` expects a module with a `default` export, so this one-liner re-shapes the module at import time.
+    The `.then(m => ({ default: m.Gallery }))` transform is required because The Craft uses **named exports** (`export function Gallery()`) rather than default exports. `React.lazy` expects a module with a `default` export, so this one-liner re-shapes the module object at import time.
 
     <Note>
-      The file name passed to `import()` must match exactly, including capitalisation. `'./gallery.js'` and `'./Gallery.js'` are different paths on case-sensitive file systems (Linux production environments). Use the exact same casing you used when naming the file.
+      The file name passed to `import()` must match exactly — including capitalisation. `'./gallery.js'` and `'./Gallery.js'` are different paths on case-sensitive file systems (Linux, most production hosting environments). Use the exact same casing as the file you created in Step 1.
     </Note>
   </Step>
 
@@ -128,6 +128,6 @@ Here is a complete before-and-after summary of the four files touched when addin
     Add `{ path: '/gallery', name: 'The Gallery', phase: 'full' }` to the `navItems` array.
   </Card>
   <Card title="Nothing else" icon="check">
-    No changes needed in `tailwind.config.js`, `vite.config.js`, or any component files — the Layout and PageTransition wrappers handle everything automatically.
+    No changes needed to any shared component files — the Layout and PageTransition wrappers handle everything automatically. The project ships as a pre-built static bundle, so there is no `tailwind.config.js` or `vite.config.js` to edit in the deployed output.
   </Card>
 </CardGroup>

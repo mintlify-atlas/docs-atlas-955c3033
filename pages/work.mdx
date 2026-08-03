@@ -1,14 +1,25 @@
 ---
-title: "Work History Page: Coven Records Timeline"
+title: "The Craft Work Page: Coven Records Candle Timeline"
 sidebarTitle: "Work"
-description: "The Work page shows employment history as an interactive candle timeline. Clicking each candle illuminates a glass panel with the company, role, and description."
+description: "The Work page renders employment history as a candle timeline. Candle height reflects seniority; clicking a candle reveals a glass panel with role details."
 ---
 
 The Work page reframes employment history as a row of ritual candles. Each candle's height corresponds to the seniority and impact of that role — the tallest flame for the most recent position, shorter flames for earlier ones. Clicking a candle selects it and causes a glass-panel detail card to animate into view below, recounting the company name, role title, and accomplishments in flavour-text prose.
 
 ## Work History Entries
 
-The `workHistory` array in `Work.js` holds three entries from the source:
+`assets/Work.js` holds an internal array of three entries. Each object has six fields:
+
+| Field | Type | Purpose |
+|---|---|---|
+| `id` | `string` | Unique key used for React reconciliation and active-state tracking |
+| `year` | `string` | Date range displayed as the candle caption (only the start year is shown) |
+| `company` | `string` | Organisation name rendered in the detail panel heading |
+| `role` | `string` | Job title rendered in the detail panel subheading |
+| `description` | `string` | Accomplishment prose shown in the detail panel body |
+| `candleHeight` | `number` | Pixel height of the wax-column portion of the candle |
+
+The three entries from the source are:
 
 <CardGroup cols={1}>
   <Card title="High Sorcerer (Senior Frontend) — Ethereal Systems" icon="fire">
@@ -36,19 +47,19 @@ The `workHistory` array in `Work.js` holds three entries from the source:
 
 ## Candle Heights
 
-The `candleHeight` value (in pixels) controls how tall the candle SVG renders. The three values — **140px**, **100px**, **70px** — create a descending visual hierarchy from most recent to earliest role, reinforcing that career progression at a glance.
+The `candleHeight` value (in pixels) controls how tall the wax-column `div` renders inside the `<Candle>` component. The three values — **140px**, **100px**, **70px** — create a descending visual hierarchy from most recent to earliest role, reinforcing career progression at a glance.
 
 ## Interaction Model
 
 <Steps>
   <Step title="Default State">
-    The first entry (`coven-1`) is selected by default: `useState(workHistory[0].id)`. Its candle is already active and its detail panel is visible when the page loads.
+    The first entry is selected by default: `useState(entries[0].id)`. Its candle is already active and its detail panel is visible when the page loads.
   </Step>
   <Step title="Click to Illuminate">
-    Each `<Candle>` component receives an `onClick` callback that calls `setActiveId(entry.id)`, replacing the currently active entry. The candle component itself renders differently when `isActive` is true (the flame animation runs, the candle body glows).
+    Each `<Candle>` component receives an `onClick` callback that calls `setActiveId(entry.id)`, replacing the currently active entry. The candle component itself renders differently when `isActive` is true — the flame div plays the `.animate-flicker` CSS animation and the wax column switches from `bg-parchment/40` to `bg-parchment`.
   </Step>
   <Step title="AnimatePresence Transition">
-    The detail panel is wrapped in an `AnimatePresence` (imported as `CursorTrail` alias) with `mode="wait"`. When the active entry changes the outgoing panel exits before the incoming panel enters, preventing a cross-fade overlap:
+    The detail panel is wrapped in an `AnimatePresence` with `mode="wait"`. When the active entry changes the outgoing panel exits before the incoming panel enters, preventing a cross-fade overlap:
 
     ```jsx
     <motion.div
@@ -66,16 +77,62 @@ The `candleHeight` value (in pixels) controls how tall the candle SVG renders. T
 
 ## The Candle Component
 
-The `<Candle>` component (imported from `components/Candle.js`) renders an SVG flame on top of a wax-column body. When `isActive` is true the flame SVG plays the `.animate-flicker` CSS animation — a `@keyframes` rule defined in `main.css` that subtly scales and translates the flame tip to simulate real flicker.
+The `<Candle>` component (imported from `components/Candle.js`) accepts four props:
+
+| Prop | Type | Default | Purpose |
+|---|---|---|---|
+| `label` | `string` | — | Caption text rendered below the wax column (the start year) |
+| `height` | `number` | `120` | Pixel height of the wax-column div |
+| `isActive` | `boolean` | — | When `true`, enables the flame animation and full-opacity wax colour |
+| `onClick` | `function` | — | Called when the user clicks anywhere on the candle wrapper |
+
+The flame is a CSS-only element — a `motion.div` positioned at the top of the column. When `isActive` is true it receives `bg-spell shadow-[0_0_20px_rgba(45,212,191,0.8)] animate-flicker` and a blurred white inner highlight. When inactive the flame div uses `bg-spell/20` with no shadow and no animation. Below the flame a thin wick line (`w-0.5 h-3 bg-midnight-darker`) connects flame to wax:
+
+```jsx
+// components/Candle.js — simplified structure
+export function Candle({ label, height = 120, isActive, onClick }) {
+  return (
+    <div className="flex flex-col items-center gap-4 cursor-pointer group" onClick={onClick}>
+      <div className="relative flex flex-col items-center justify-end" style={{ height: height + 40 }}>
+        {/* Flame */}
+        <motion.div
+          className={`absolute top-0 w-4 h-8 rounded-[50%_50%_20%_20%] origin-bottom transition-all duration-500 ${
+            isActive
+              ? "bg-spell shadow-[0_0_20px_rgba(45,212,191,0.8)] animate-flicker"
+              : "bg-spell/20 shadow-none"
+          }`}
+        />
+        {/* Wick */}
+        <div className="w-0.5 h-3 bg-midnight-darker absolute top-7 z-10" />
+        {/* Wax column */}
+        <div
+          className={`w-10 rounded-t-sm transition-colors duration-500 relative overflow-hidden ${
+            isActive ? "bg-parchment" : "bg-parchment/40"
+          }`}
+          style={{ height }}
+        />
+      </div>
+      {/* Year label */}
+      <span
+        className={`font-cinzel text-sm tracking-widest transition-colors duration-300 ${
+          isActive ? "text-spell text-glow" : "text-parchment/40 group-hover:text-parchment/80"
+        }`}
+      >
+        {label}
+      </span>
+    </div>
+  );
+}
+```
 
 The candle row is laid out with `flex justify-center items-end gap-12 md:gap-24` so all candles align at their bases on a shared `absolute` gradient baseline:
 
 ```jsx
-// Baseline rule beneath all candles
+{/* Baseline rule beneath all candles */}
 <div className="absolute bottom-6 left-0 w-full h-px bg-gradient-to-r from-transparent via-spell/30 to-transparent" />
 ```
 
-Each candle's year label (`entry.year.split(" ")[0]` — just the start year) appears as its caption below the wax column.
+Each candle's `label` receives `entry.year.split(" ")[0]` — just the start year — as its caption.
 
 ## Detail Panel
 
@@ -90,11 +147,11 @@ A blurred `bg-spell/5 opacity-50` absolute div behind the content creates a soft
 
 ## How to Customize
 
-Edit the `workHistory` array at the top of `Work.js`. Add, remove, or reorder entries as needed:
+Edit the entries array at the top of `assets/Work.js`. Add, remove, or reorder entries as needed:
 
 ```js
-// Work.js
-const workHistory = [
+// assets/Work.js
+const entries = [
   {
     id: "coven-1",                         // Must be unique
     year: "2023 - Present",
@@ -109,9 +166,9 @@ const workHistory = [
 ```
 
 <Tip>
-  Set `candleHeight` proportionally to reflect the weight of each role. A good rule of thumb: give your current role the tallest candle (120–160px) and reduce by 30–40px per previous role. The minimum recommended height is 50px — any shorter and the flame SVG will look cramped.
+  Set `candleHeight` proportionally to reflect the weight of each role. A good rule of thumb: give your current role the tallest candle (120–160px) and reduce by 30–40px per previous role. The minimum recommended height is 50px — any shorter and the flame div will look cramped against the wax column.
 </Tip>
 
 <Warning>
-  The page initialises with `workHistory[0].id` selected. If you reorder the array, the first entry in the new order will be active by default on page load.
+  The page initialises with the first entry in the array selected by default. If you reorder the array, the first entry in the new order will be active on page load.
 </Warning>

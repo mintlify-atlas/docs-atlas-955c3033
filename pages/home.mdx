@@ -1,7 +1,7 @@
 ---
-title: "The Cover Page: Grimoire Card-Flip Entrance"
+title: "The Craft Home: Grimoire Card-Flip Entrance Effect"
 sidebarTitle: "Home"
-description: "The Home page renders a 3D flippable book cover using Framer Motion. The front shows the practitioner's name; the back reveals the portal into the portfolio."
+description: "The Home page renders a 3D flippable grimoire card using Framer Motion. The front shows the practitioner's name; the back face reveals a portfolio portal."
 ---
 
 The Home page is the first incantation cast when a visitor arrives at the grimoire. It renders a single 3D card centred on the screen — styled as the leather cover of an ancient spellbook — and invites the visitor to flip it open and enter the portfolio. The entire interaction is driven by Framer Motion's spring physics, making the reveal feel weighty and ceremonial rather than instant.
@@ -20,7 +20,7 @@ The page mounts a `perspective-1000` container that holds a single `motion.div` 
 ```
 
 <Tip>
-  The card flip is triggered by clicking **anywhere on the card**. The outer `motion.div` holds the `onClick` handler that toggles the `isFlipped` boolean state. The "Open the Book" button on the back face calls `e.stopPropagation()` before navigating, so it doesn't re-flip the card.
+  The card flip is triggered by clicking **anywhere on the card**. The outer `motion.div` holds the `onClick` handler that toggles the `isFlipped` boolean state. The "Open the Book" button on the back face calls `e.stopPropagation()` before navigating to `/about`, so it doesn't re-flip the card on the way out.
 </Tip>
 
 ### Front Face — The Cover
@@ -50,10 +50,15 @@ The back face carries `rotate-y-180` so it starts hidden. It uses the `bg-midnig
 - A paragraph in EB Garamond italic describing the portfolio
 - A CTA button that navigates to `/about`
 
-The CTA uses a layered hover effect — a `bg-spell/10` fill slides up from `translate-y-full` to `translate-y-0` on `group-hover`, while the label colour transitions from teal to dark:
+The CTA uses a layered hover effect — a `bg-spell/10` fill slides up from `translate-y-full` to `translate-y-0` on `group-hover`, while the label colour transitions from teal to dark. The button's `onClick` stops propagation and calls the `useNavigate` hook to push the `/about` route:
 
 ```jsx
-<button onClick={(e) => { e.stopPropagation(); navigate("/about"); }}>
+<button
+  onClick={(e) => {
+    e.stopPropagation();
+    navigate("/about");
+  }}
+>
   Open the Book
 </button>
 ```
@@ -91,28 +96,12 @@ Fixed to the viewport behind the card (`-z-10`, `pointer-events-none`) is an arr
 
 The overall `opacity-20` on the wrapper keeps the runes atmospheric rather than distracting.
 
-## Custom 404 Page
-
-A catch-all route at `/*` renders a bespoke 404 page in the same grimoire aesthetic. It features:
-
-<CardGroup cols={3}>
-  <Card title="Hexagonal Spinner" icon="loader">
-    An animated SVG hexagon shape with a CSS spin animation acts as the loading/error indicator.
-  </Card>
-  <Card title="404 Numeral" icon="ban">
-    The number `404` is set in Cinzel font at a large display size in the `text-parchment` colour.
-  </Card>
-  <Card title="Hexed Message" icon="ghost">
-    The subheading reads: *"This page was hexed out of existence"* in EB Garamond italic.
-  </Card>
-</CardGroup>
-
 ## How to Customize
 
-To update the practitioner name and subtitle on the cover, locate the two heading elements inside the front face of the card and replace their text content:
+To update the practitioner name and subtitle on the cover, locate the two heading elements inside the front face of the card in `assets/Home.js` and replace their text content:
 
 ```jsx
-// In Home.js — front face heading block
+// assets/Home.js — front face heading block
 <h2 className="font-cursive text-3xl text-midnight/60 mb-2">
   The Grimoire of          {/* ← Change subtitle here */}
 </h2>

@@ -1,7 +1,7 @@
 ---
-title: "Updating Your Portfolio Content in The Craft"
+title: "Editing Portfolio Content in The Craft Portfolio Site"
 sidebarTitle: "Updating Content"
-description: "All portfolio content in The Craft lives in static JavaScript arrays at the top of each page file. Learn how to swap in your real name, projects, skills, work history, and more."
+description: "Portfolio content in The Craft lives in static arrays inside assets/ page files. Swap in your real projects, skills, work history, and contact info."
 ---
 
 The Craft uses no CMS, no database, and no external content API. Every piece of portfolio content — your bio, projects, skills, work history, blog posts, and testimonials — is co-located directly as plain JavaScript objects and arrays inside the page files under `assets/`. To update any section, open the relevant file, edit the data, and save. Vite's hot-module replacement will reflect your changes in the browser instantly during development.
@@ -44,7 +44,7 @@ Replace the `<p>` tag content with your actual bio. Replace `'Accepting new pact
 
 **File:** `assets/Projects.js`
 
-Projects are stored in the `projects` array near the top of the file. Each entry renders as a pinned parchment card with a slight rotation. The array shape is:
+Projects are stored in the projects array near the top of the file. Each entry renders as a pinned parchment card with a slight rotation. The array shape is:
 
 ```js
 {
@@ -81,7 +81,7 @@ Replace each entry's `title`, `ingredients`, and `incantation` with your own pro
 
 **File:** `assets/Skills.js`
 
-Skills are stored in the `skills` array and rendered as interactive nodes on a pentagram SVG. Hovering a node displays the skill's full description in the panel to the left. Each entry shape is:
+Skills are stored in the skills array and rendered as interactive nodes on a pentagram SVG. Hovering a node displays the skill's full description in the panel to the left. Each entry shape is:
 
 ```js
 {
@@ -143,7 +143,7 @@ The three default entries use `id` values `'coven-1'`, `'coven-2'`, and `'coven-
 
 **File:** `assets/Blog.js`
 
-Blog entries are stored in the `posts` array. They render as overlapping parchment cards that fan out and lift on hover. The entry shape is:
+Blog entries are stored in the posts array near the top of the file. They render as overlapping parchment cards that fan out and lift on hover. The entry shape is:
 
 ```js
 {
@@ -172,7 +172,7 @@ The three default entries are:
 
 **File:** `assets/Testimonials.js`
 
-Testimonials are stored in the `testimonials` array and displayed one at a time inside an animated crystal-ball mirror. Clicking the mirror or using the dot indicators cycles through entries. The entry shape is:
+Testimonials are stored in the testimonials array and displayed one at a time inside an animated crystal-ball mirror. Clicking the mirror or using the dot indicators cycles through entries. The entry shape is:
 
 ```js
 {
@@ -248,20 +248,25 @@ To deliver messages to your inbox, replace the `setTimeout` block with one of th
 
 **File:** `components/MoonPhaseNav.js`
 
-The `navItems` array controls the tooltip label shown on hover for each route, the route path, and the moon phase icon rendered in the navigation rail:
+The navigation data array controls the tooltip label shown on hover for each route, the route path, and the moon phase icon rendered in the navigation rail. The eight-entry array is defined near the top of `components/MoonPhaseNav.js` and has the following logical structure:
 
 ```js
-const navItems = [
-  { path: '/',            name: 'The Cover',       phase: 'new'            },
-  { path: '/about',       name: 'The Practitioner', phase: 'waxing-crescent' },
-  { path: '/projects',    name: 'Spellwork',        phase: 'first-quarter'  },
-  { path: '/skills',      name: 'Arcane Arts',      phase: 'waxing-gibbous' },
-  { path: '/work',        name: 'Coven Records',    phase: 'full'           },
-  { path: '/case-studies',name: 'Tome of Workings', phase: 'waning-gibbous' },
-  { path: '/blog',        name: 'Whispers',         phase: 'last-quarter'   },
-  { path: '/contact',     name: 'Summoning',        phase: 'waning-crescent'}
-];
+// Logical structure — find this array by searching for path: "/" in MoonPhaseNav.js
+[
+  { path: '/',             name: 'The Cover',        phase: 'new'             },
+  { path: '/about',        name: 'The Practitioner', phase: 'waxing-crescent' },
+  { path: '/projects',     name: 'Spellwork',        phase: 'first-quarter'   },
+  { path: '/skills',       name: 'Arcane Arts',      phase: 'waxing-gibbous'  },
+  { path: '/work',         name: 'Coven Records',    phase: 'full'            },
+  { path: '/case-studies', name: 'Tome of Workings', phase: 'waning-gibbous'  },
+  { path: '/blog',         name: 'Whispers',         phase: 'last-quarter'    },
+  { path: '/contact',      name: 'Summoning',        phase: 'waning-crescent' },
+]
 ```
+
+<Note>
+  `MoonPhaseNav.js` is a pre-compiled, minified bundle file — the array's variable name in the source is an internal identifier. To locate the array, search for the string `path:"/"` inside the file; it appears at the very start of the route data. Edit the `name` and `phase` values for any entry directly in-place.
+</Note>
 
 You can rename the `name` field freely (e.g. change `'Spellwork'` to `'Projects'`) without affecting routing — the `path` field is what React Router uses for navigation. The `phase` value determines which lunar icon is drawn next to each entry.
 

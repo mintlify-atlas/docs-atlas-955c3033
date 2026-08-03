@@ -1,10 +1,10 @@
 ---
-title: "Contact Form: The Summoning Circle"
+title: "Contact — The Summoning Circle: Three-Field Dark Form"
 sidebarTitle: "Contact"
-description: "The Contact page wraps a three-field form inside an animated summoning circle — a rotating SVG with concentric rings, a pentagon, and a David's-star pattern."
+description: "The Contact page centres a three-field form inside a rotating summoning circle SVG with one dashed ring, one solid ring, and two hexagram triangles."
 ---
 
-The Contact page turns the act of sending a message into a ritual. The form sits at the centre of a slowly rotating summoning circle — two dashed concentric rings, a pentagon, and an overlapping triangle pattern — all rendered in SVG and spinning continuously in the background. Submitting the form triggers a 2-second "brewing" state before the form is replaced by a success confirmation panel.
+The Contact page turns the act of sending a message into a ritual. The form sits at the centre of a slowly rotating summoning circle — one outer dashed ring, one inner solid ring, and two overlapping triangles forming a hexagram — all rendered in SVG and spinning continuously in the background. Submitting the form triggers a 2-second "brewing" state before the form is replaced by a success confirmation panel.
 
 ## The Rotating SVG Background
 
@@ -96,7 +96,7 @@ The `handleSubmit` function manages three pieces of state: `formData` (name, ema
 <motion.div
   initial={{ opacity: 0, scale: 0.8 }}
   animate={{ opacity: 1, scale: 1 }}
-  className="text-center z-10 glass-panel p-12 rounded-full aspect-square flex flex-col items-center justify-center"
+  className="text-center z-10 glass-panel p-12 rounded-full aspect-square flex flex-col items-center justify-center border-spell/50"
 >
   <Sigil size={80} className="mb-6 text-spell" />
   <h2 className="font-cinzel text-2xl text-spell text-glow mb-4">
@@ -105,7 +105,10 @@ The `handleSubmit` function manages three pieces of state: `formData` (name, ema
   <p className="font-garamond text-parchment/80 italic">
     The spirits have received your intent.<br />Await my reply.
   </p>
-  <button onClick={() => setIsSuccess(false)}>
+  <button
+    onClick={() => setIsSuccess(false)}
+    className="mt-8 font-cinzel text-sm tracking-widest text-parchment/50 hover:text-spell transition-colors"
+  >
     Cast Another
   </button>
 </motion.div>

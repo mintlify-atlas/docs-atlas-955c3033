@@ -1,14 +1,14 @@
 ---
-title: "Projects Page: Spellwork Portfolio Cards"
+title: "The Craft Projects Page: Spellwork Portfolio Cards"
 sidebarTitle: "Projects"
-description: "The Projects page renders portfolio cards styled as pinned parchment notes. Each card lists a title, ingredient stack, and incantation description, arranged in a rotated grid."
+description: "The Projects page renders work as pinned parchment cards. Each card shows a title, ingredient tech stack, and incantation description in a rotated grid."
 ---
 
 The Projects page presents completed work as physical artefacts — parchment notes pinned to a cork board, each one rotated slightly off-axis, stamped with a wax seal, and annotated with the technologies used and a flavour-text description. The result turns a conventional project grid into a tactile collection of magical evidence.
 
 ## The Projects Data Array
 
-At the top of `Projects.js` sits the `projects` array. Each entry is a plain JavaScript object with five fields:
+At the top of `assets/Projects.js` sits the projects data array. Each entry is a plain JavaScript object with five fields:
 
 | Field | Type | Purpose |
 |---|---|---|
@@ -126,10 +126,10 @@ Each card `motion.div` receives three animation props:
 
 ## How to Customize
 
-Edit the `projects` array at the very top of `Projects.js`. Every field maps directly to a visible element on the card:
+Edit the projects data array at the very top of `assets/Projects.js`. Every field maps directly to a visible element on the card:
 
 ```js
-// Projects.js
+// assets/Projects.js
 const projects = [
   {
     title: "Your Project Name",

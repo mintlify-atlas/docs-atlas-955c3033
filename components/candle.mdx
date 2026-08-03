@@ -1,7 +1,7 @@
 ---
 title: "Candle: Animated Candle for the Work Timeline"
 sidebarTitle: "Candle"
-description: "Candle renders an SVG candle with a flickering flame animation. Used in the Work page timeline, each candle represents a job entry and activates a detail panel on click."
+description: "Candle renders a div-based candle with a Framer Motion flickering flame. Used in the Work page timeline, each candle represents a job entry and activates a detail panel on click."
 ---
 
 `Candle` is an interactive UI element that doubles as a visual metaphor. On the Work page, each position in the employment history is represented by a candle whose physical height corresponds to the significance or seniority of that role — taller candles for senior positions, shorter ones for earlier or shorter-tenure roles. Clicking a candle lights it and opens the corresponding job detail panel. The result is a timeline that feels less like a résumé table and more like an altar: a row of candles waiting to be called upon.
@@ -49,7 +49,7 @@ Three `Candle` instances are rendered side by side in the Work page timeline. Ea
 ```jsx
 import { useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
-import { Candle } from '../components/Candle';
+import { C as Candle } from '../components/Candle';
 
 export function Work() {
   const [activeId, setActiveId] = useState(null);

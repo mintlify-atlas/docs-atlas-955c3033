@@ -1,7 +1,7 @@
 ---
-title: "Testimonials Page: Sworn Word Scrying Mirror"
+title: "Testimonials — Sworn Word: Client Quotes, Scrying Mirror"
 sidebarTitle: "Testimonials"
-description: "The Testimonials page displays client quotes inside an oval scrying mirror with animated light and shadow. Click or tap the mirror to cycle through testimonials."
+description: "The Testimonials page shows client quotes inside an oval scrying mirror. Tap the mirror or use the dot indicators to cycle through all three entries."
 ---
 
 The Testimonials page presents client endorsements as visions glimpsed inside a scrying mirror — an oval frame with a dark reflective surface, a top-light specular highlight, and a slow rotating glow deep within. Each tap of the mirror summons the next testimonial, the previous one dissolving in a blur before the new voice speaks.
@@ -47,7 +47,7 @@ The scrying mirror is a `relative w-full max-w-2xl aspect-[16/9] md:aspect-[2/1]
 
 ## Quote Transition Animation
 
-Quote content is wrapped in an `AnimatePresence` (aliased as `CursorTrail` in the import) with `mode="wait"`. Each `motion.div` quote panel uses the `key={currentIndex}` prop so React treats each testimonial as a new element:
+Quote content is wrapped in an `AnimatePresence` (imported from `components/CursorTrail.js`, which co-locates it alongside the cursor particle effect) with `mode="wait"`. Each `motion.div` quote panel uses the `key={currentIndex}` prop so React treats each testimonial as a new element:
 
 ```jsx
 <motion.div

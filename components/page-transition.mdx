@@ -48,7 +48,7 @@ The transition uses a custom cubic-bezier easing curve `[0.22, 1, 0.36, 1]` at a
 Wrap your page component's return value in `<PageTransition>` as the outermost element:
 
 ```jsx
-import { PageTransition } from '../components/PageTransition';
+import { P as PageTransition } from '../components/PageTransition';
 
 export function MyPage() {
   return (
@@ -62,6 +62,8 @@ export function MyPage() {
 Every page in *The Craft* follows this pattern. The `className` prop is optional — use it to add page-specific padding, background color overrides, or layout utilities that should live on the outermost container:
 
 ```jsx
+import { P as PageTransition } from '../components/PageTransition';
+
 // Home page — no extra padding needed, full bleed background
 export function Home() {
   return (

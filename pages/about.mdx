@@ -1,7 +1,7 @@
 ---
-title: "About Page: The Practitioner Bio"
+title: "The Craft About Page: Practitioner Bio and Portrait"
 sidebarTitle: "About"
-description: "The About page features a parchment-textured biography panel alongside a portrait placeholder styled as a mystical oval frame with animated glowing effects."
+description: "The About page features a parchment biography panel alongside a portrait placeholder styled as a mystical arched frame with a pulsing spectral glow orb."
 ---
 
 The About page presents the practitioner's story in the language of the grimoire — biographical paragraphs set on aged parchment, framed beside an arched portrait alcove that pulses with spectral teal light. The layout is deliberately intimate, trading the portfolio's dark void for warm paper tones and hand-lettered headings.
@@ -56,6 +56,8 @@ The right column uses the `parchment-texture` utility class for the aged-paper b
 
 ### Heading Structure
 
+The bio panel opens with two headings — `Know Thy Witch` as the section title and `A Brief Familiar History` as the cursive subheading:
+
 ```jsx
 <h1 className="font-cinzel text-4xl text-midnight-darker mb-2">
   Know Thy Witch
@@ -98,7 +100,7 @@ A `border-t border-midnight/20` rule separates the bio from a footer strip showi
 
 <Steps>
   <Step title="Replace the headings">
-    Find `Know Thy Witch` and `A Brief Familiar History` in the JSX and replace them with your preferred section titles.
+    Find `Know Thy Witch` and `A Brief Familiar History` in `assets/About.js` and replace them with your preferred section titles.
 
     ```jsx
     <h1 className="font-cinzel text-4xl text-midnight-darker mb-2">
