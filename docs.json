@@ -1,72 +1,95 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
-  "name": "Mintlify Starter Kit",
+  "name": "The Craft",
+  "theme": "willow",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
-  },
-  "favicon": "/favicon.svg",
-  "navigation": {
-    "pages": [
-      {
-        "group": "Getting Started",
-        "pages": [
-          "index",
-          "quickstart"
-        ]
-      }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
-  "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
+    "primary": "#2dd4bf",
+    "light": "#e8dcc4",
+    "dark": "#0a0d14"
   },
   "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
-      }
-    ],
     "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://app.mintlify.com"
+      "type": "github",
+      "href": "https://github.com/apursley2012/the-craft"
     }
-  },
-  "contextual": {
-    "options": [
-      "copy",
-      "view",
-      "chatgpt",
-      "claude",
-      "perplexity",
-      "mcp",
-      "cursor",
-      "vscode"
-    ]
   },
   "footer": {
     "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
+      "github": "https://github.com/apursley2012/the-craft"
     }
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Overview",
+        "groups": [
+          {
+            "group": "Introduction",
+            "pages": [
+              "introduction",
+              "getting-started"
+            ]
+          },
+          {
+            "group": "Architecture",
+            "pages": [
+              "architecture/overview",
+              "architecture/routing",
+              "architecture/theming"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Pages & Components",
+        "groups": [
+          {
+            "group": "Pages",
+            "pages": [
+              "pages/home",
+              "pages/about",
+              "pages/projects",
+              "pages/skills",
+              "pages/work",
+              "pages/case-studies",
+              "pages/blog",
+              "pages/contact",
+              "pages/testimonials"
+            ]
+          },
+          {
+            "group": "Components",
+            "pages": [
+              "components/layout",
+              "components/moon-phase-nav",
+              "components/cursor-trail",
+              "components/page-transition",
+              "components/sigil",
+              "components/candle"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Customization",
+        "groups": [
+          {
+            "group": "Styling",
+            "pages": [
+              "customization/design-tokens",
+              "customization/typography",
+              "customization/animations"
+            ]
+          },
+          {
+            "group": "Content",
+            "pages": [
+              "customization/updating-content",
+              "customization/adding-pages"
+            ]
+          }
+        ]
+      }
+    ]
   }
 }

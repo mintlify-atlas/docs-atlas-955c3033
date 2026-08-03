@@ -1,0 +1,117 @@
+---
+title: "Work History Page: Coven Records Timeline"
+sidebarTitle: "Work"
+description: "The Work page shows employment history as an interactive candle timeline. Clicking each candle illuminates a glass panel with the company, role, and description."
+---
+
+The Work page reframes employment history as a row of ritual candles. Each candle's height corresponds to the seniority and impact of that role — the tallest flame for the most recent position, shorter flames for earlier ones. Clicking a candle selects it and causes a glass-panel detail card to animate into view below, recounting the company name, role title, and accomplishments in flavour-text prose.
+
+## Work History Entries
+
+The `workHistory` array in `Work.js` holds three entries from the source:
+
+<CardGroup cols={1}>
+  <Card title="High Sorcerer (Senior Frontend) — Ethereal Systems" icon="fire">
+    **Years:** 2023 – Present
+
+    **Candle Height:** 140px
+
+    **Description:** "Leading a coven of 5 junior developers. Architected the new React-based spellbook that increased casting speed (page load) by 40%. Implemented dark rituals (Redux Saga) for complex state management."
+  </Card>
+  <Card title="Data Alchemist — Void Analytics" icon="flask">
+    **Years:** 2020 – 2023
+
+    **Candle Height:** 100px
+
+    **Description:** "Transmuted raw user data into beautiful, interactive D3.js visualizations. Banished numerous memory leak demons from the legacy Angular application."
+  </Card>
+  <Card title="Apprentice Weaver — Mystic Web Agency" icon="wand">
+    **Years:** 2018 – 2020
+
+    **Candle Height:** 70px
+
+    **Description:** "Crafted responsive landing pages using ancient HTML/CSS incantations. Learned the sacred arts of accessibility and cross-browser compatibility."
+  </Card>
+</CardGroup>
+
+## Candle Heights
+
+The `candleHeight` value (in pixels) controls how tall the candle SVG renders. The three values — **140px**, **100px**, **70px** — create a descending visual hierarchy from most recent to earliest role, reinforcing that career progression at a glance.
+
+## Interaction Model
+
+<Steps>
+  <Step title="Default State">
+    The first entry (`coven-1`) is selected by default: `useState(workHistory[0].id)`. Its candle is already active and its detail panel is visible when the page loads.
+  </Step>
+  <Step title="Click to Illuminate">
+    Each `<Candle>` component receives an `onClick` callback that calls `setActiveId(entry.id)`, replacing the currently active entry. The candle component itself renders differently when `isActive` is true (the flame animation runs, the candle body glows).
+  </Step>
+  <Step title="AnimatePresence Transition">
+    The detail panel is wrapped in an `AnimatePresence` (imported as `CursorTrail` alias) with `mode="wait"`. When the active entry changes the outgoing panel exits before the incoming panel enters, preventing a cross-fade overlap:
+
+    ```jsx
+    <motion.div
+      key={activeEntry.id}
+      initial={{ opacity: 0, filter: "blur(10px)", y: 20 }}
+      animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
+      exit={{ opacity: 0, filter: "blur(10px)", y: -20 }}
+      transition={{ duration: 0.5 }}
+    >
+    ```
+
+    The `key` prop is set to `activeEntry.id` so React treats each entry as a distinct element and triggers mount/unmount animations correctly.
+  </Step>
+</Steps>
+
+## The Candle Component
+
+The `<Candle>` component (imported from `components/Candle.js`) renders an SVG flame on top of a wax-column body. When `isActive` is true the flame SVG plays the `.animate-flicker` CSS animation — a `@keyframes` rule defined in `main.css` that subtly scales and translates the flame tip to simulate real flicker.
+
+The candle row is laid out with `flex justify-center items-end gap-12 md:gap-24` so all candles align at their bases on a shared `absolute` gradient baseline:
+
+```jsx
+// Baseline rule beneath all candles
+<div className="absolute bottom-6 left-0 w-full h-px bg-gradient-to-r from-transparent via-spell/30 to-transparent" />
+```
+
+Each candle's year label (`entry.year.split(" ")[0]` — just the start year) appears as its caption below the wax column.
+
+## Detail Panel
+
+The glass panel below the candle row uses `max-w-2xl h-64` and the `glass-panel` utility. Inside it, centred content shows:
+
+- `company` in Cinzel `text-3xl text-spell`
+- `role` in Pinyon Script `text-2xl text-parchment/80`
+- A decorative `w-12 h-px bg-spell/30` divider rule
+- `description` in EB Garamond `text-lg text-parchment leading-relaxed`
+
+A blurred `bg-spell/5 opacity-50` absolute div behind the content creates a soft inner glow without obscuring the text.
+
+## How to Customize
+
+Edit the `workHistory` array at the top of `Work.js`. Add, remove, or reorder entries as needed:
+
+```js
+// Work.js
+const workHistory = [
+  {
+    id: "coven-1",                         // Must be unique
+    year: "2023 - Present",
+    company: "Ethereal Systems",
+    role: "High Sorcerer (Senior Frontend)",
+    description:
+      "Leading a coven of 5 junior developers. Architected the new React-based spellbook...",
+    candleHeight: 140,                     // Pixels — taller = more prominent
+  },
+  // … add more entries
+];
+```
+
+<Tip>
+  Set `candleHeight` proportionally to reflect the weight of each role. A good rule of thumb: give your current role the tallest candle (120–160px) and reduce by 30–40px per previous role. The minimum recommended height is 50px — any shorter and the flame SVG will look cramped.
+</Tip>
+
+<Warning>
+  The page initialises with `workHistory[0].id` selected. If you reorder the array, the first entry in the new order will be active by default on page load.
+</Warning>

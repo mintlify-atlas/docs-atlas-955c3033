@@ -1,0 +1,122 @@
+---
+title: "Typography: Fonts and Text Styles in The Craft"
+sidebarTitle: "Typography"
+description: "The Craft loads three Google Fonts — Cinzel, EB Garamond, and Pinyon Script — each serving a distinct typographic role in the dark-fantasy aesthetic."
+---
+
+Typography is central to The Craft's identity as a wizard's grimoire. The three typefaces — a commanding serif for headings, an elegant book face for body copy, and a flowing cursive for decorative flourishes — work together to evoke the atmosphere of an ancient, hand-illuminated manuscript. All three fonts are loaded from Google Fonts via a single `@import` rule at the very top of `assets/main.css`, and their roles are enforced through both global element rules and named Tailwind utility classes.
+
+## Google Fonts Import
+
+The following import is the first line of `assets/main.css`. It loads all three families in a single optimized request using the `display=swap` strategy, which ensures text remains visible in system fonts while the custom fonts download.
+
+```css
+@import "https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Pinyon+Script&display=swap";
+```
+
+## Typeface Reference
+
+| Family | CSS utility class | Weights loaded | Primary role |
+|---|---|---|---|
+| **Cinzel** | `font-cinzel` | 400, 600, 700 | Page titles, section headings, nav labels, buttons |
+| **EB Garamond** | `font-garamond` | 400, 600, italic 400 | Body text, project descriptions, captions |
+| **Pinyon Script** | `font-cursive` | 400 | Decorative cursive — dates, subtitles, ornamental labels |
+
+<Note>
+  The `font-cursive` class name in Tailwind maps to `font-family: Pinyon Script, cursive` — it does not refer to the generic CSS `cursive` keyword family. This is a custom utility defined in `main.css` under `.font-cursive`.
+</Note>
+
+## Global Font Assignments
+
+Rather than relying solely on utility classes, The Craft establishes sitewide defaults directly in `main.css` so that every element inherits the correct typeface without needing an explicit class.
+
+### Body
+
+```css
+body {
+  background-color: #0a0d14;
+  color: #e8dcc4;
+  font-family: EB Garamond, serif;
+  overflow-x: hidden;
+  cursor: crosshair;
+}
+```
+
+EB Garamond is set as the default body font. Any element that does not override `font-family` will inherit this elegant old-style serif.
+
+### Headings
+
+```css
+h1, h2, h3, h4, h5, h6 {
+  font-family: Cinzel, serif;
+}
+```
+
+All six heading levels are globally assigned to Cinzel. This means the heading hierarchy is typographically consistent without any additional class work in components.
+
+### Cursive Utility
+
+```css
+.font-cursive {
+  font-family: Pinyon Script, cursive;
+}
+```
+
+Pinyon Script is never used as a global default — it is always applied intentionally via the `.font-cursive` class on individual decorative elements like date labels in the work history timeline or subtitle flourishes on the hero section.
+
+## Scrollbar Styling
+
+The Craft also applies custom scrollbar styles that keep the browser's native scrollbar visually consistent with the dark theme. These rules use the `::-webkit-scrollbar` pseudo-elements and are supported in Chrome, Edge, and Safari.
+
+```css
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0d14; /* midnight */
+}
+
+::-webkit-scrollbar-thumb {
+  background: #14b8a6; /* muted teal */
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #5eead4; /* lighter teal on hover */
+}
+```
+
+The scrollbar is intentionally narrow at `6px` to keep it unobtrusive. The thumb uses a slightly muted teal (`#14b8a6`) rather than the full `spell` accent (`#2dd4bf`), so it doesn't compete with glowing interactive elements.
+
+<Note>
+  Firefox does not support `::-webkit-scrollbar` pseudo-elements. On Firefox the scrollbar will use the browser default styling. The `no-scrollbar` utility class (also defined in `main.css`) is used on specific overflow containers where any scrollbar is unwanted.
+</Note>
+
+## Swapping Fonts
+
+To replace one or more of the three typefaces, follow these steps:
+
+<Steps>
+  <Step title="Choose your replacement fonts">
+    Visit [fonts.google.com](https://fonts.google.com) and select your alternatives. Make sure you select the same weights that the originals use — Cinzel at 400/600/700, EB Garamond at 400/600 plus italic 400, and Pinyon Script at 400.
+  </Step>
+  <Step title="Build a new @import URL">
+    Use Google Fonts' "Get embed code" interface to generate a combined URL for all the families you want. Copy the `@import` URL (not the `<link>` tag version).
+  </Step>
+  <Step title="Replace the @import line in main.css">
+    Open `assets/main.css` and replace the existing `@import` line at the very top of the file with your new URL.
+  </Step>
+  <Step title="Update the font-family references">
+    In the `body` rule, update `font-family: EB Garamond, serif` to your new body font name. In the `h1–h6` rule, update `font-family: Cinzel, serif`. In the `.font-cursive` class, update `font-family: Pinyon Script, cursive`.
+  </Step>
+  <Step title="Update Tailwind class names (optional)">
+    The utility classes `font-cinzel`, `font-garamond`, and `font-cursive` are referenced throughout component JSX. If you want the class names to reflect your new fonts, do a find-and-replace across your source files — though the classes will still work correctly even with the old names.
+  </Step>
+</Steps>
+
+<Tip>
+  **Cinzel substitutes:** If you want to preserve the medieval atmosphere but try a different display serif, both **Cormorant Garamond** (available on Google Fonts) and **Playfair Display** maintain an elegant, historical quality. Cormorant Garamond is especially close in spirit — it pairs beautifully with EB Garamond for body text and has a distinctly manuscript-like character.
+
+  **EB Garamond substitutes:** **Libre Baskerville** or **Crimson Pro** are strong alternatives that retain readability at small sizes while keeping the old-style serif character.
+</Tip>

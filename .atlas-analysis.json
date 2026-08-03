@@ -1,0 +1,112 @@
+{
+  "projectType": "frontend",
+  "projectName": "The Craft",
+  "projectDescription": "A dark-fantasy themed React portfolio website styled as a wizard's grimoire, featuring animated spell-casting interactions, moon-phase navigation, and occult aesthetics built with Vite, Framer Motion, and Tailwind CSS.",
+  "theme": "willow",
+  "primaryColor": "#2dd4bf",
+  "lightColor": "#e8dcc4",
+  "darkColor": "#0a0d14",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Overview",
+        "groups": [
+          {
+            "group": "Introduction",
+            "pages": [
+              "introduction",
+              "getting-started"
+            ]
+          },
+          {
+            "group": "Architecture",
+            "pages": [
+              "architecture/overview",
+              "architecture/routing",
+              "architecture/theming"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Pages & Components",
+        "groups": [
+          {
+            "group": "Pages",
+            "pages": [
+              "pages/home",
+              "pages/about",
+              "pages/projects",
+              "pages/skills",
+              "pages/work",
+              "pages/case-studies",
+              "pages/blog",
+              "pages/contact",
+              "pages/testimonials"
+            ]
+          },
+          {
+            "group": "Components",
+            "pages": [
+              "components/layout",
+              "components/moon-phase-nav",
+              "components/cursor-trail",
+              "components/page-transition",
+              "components/sigil",
+              "components/candle"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Customization",
+        "groups": [
+          {
+            "group": "Styling",
+            "pages": [
+              "customization/design-tokens",
+              "customization/typography",
+              "customization/animations"
+            ]
+          },
+          {
+            "group": "Content",
+            "pages": [
+              "customization/updating-content",
+              "customization/adding-pages"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Dark-fantasy grimoire aesthetic with parchment textures, spell-glow effects, and animated sigils",
+    "Moon phase navigation bar that maps each page to a lunar phase icon",
+    "Framer Motion page transitions with blur and fade animations",
+    "Interactive pentagram skills visualization with hover-reveal discipline panels",
+    "Animated candle-click timeline for work history (Coven Records)",
+    "Custom cursor trail effect adding magical particle trails on mouse movement",
+    "Glassmorphism panels with backdrop blur and teal-glow borders",
+    "Responsive layout with side navigation on desktop, bottom bar on mobile",
+    "Contact form styled as a summoning circle with animated rotating runes",
+    "Testimonials displayed inside a scrying mirror with animated reflections"
+  ],
+  "publicApiSurface": [
+    "Home — cover page card-flip interaction to enter the portfolio",
+    "About — practitioner bio with portrait placeholder and parchment layout",
+    "Projects (Spellwork) — project cards with pinned-note rotation and ingredient lists",
+    "Skills (Arcane Arts) — interactive pentagram SVG with five skill disciplines",
+    "Work (Coven Records) — candle-click timeline of employment history",
+    "Case Studies (Tome of Workings) — detailed project write-ups",
+    "Blog (Whispers from the Bramble) — stacked journal-entry cards",
+    "Contact (Summoning Circle) — animated form inside a rotating sigil circle",
+    "Testimonials (Sworn Word) — quote carousel inside a scrying mirror",
+    "MoonPhaseNav — fixed navigation component mapping routes to moon phases",
+    "CursorTrail — canvas-based magic particle cursor effect",
+    "PageTransition — Framer Motion AnimatePresence wrapper for route changes",
+    "Sigil — reusable SVG mystical symbol component with configurable size",
+    "Candle — animated candle component used in the work history timeline",
+    "Layout — root shell component composing nav, cursor trail, and outlet"
+  ]
+}

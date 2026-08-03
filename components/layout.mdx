@@ -1,0 +1,84 @@
+---
+title: "Layout Component: The Portfolio Shell"
+sidebarTitle: "Layout"
+description: "The Layout component is the root shell that composes MoonPhaseNav, CursorTrail, and the React Router Outlet into a full-screen viewport with animated ambient blobs."
+---
+
+The `Layout` component is the invisible scaffolding that holds every page of *The Craft* together. It establishes the full-screen dark viewport, mounts the shared navigation and cursor effect, and provides the `<Outlet />` slot where every routed page renders. Because it lives at the top of the React Router hierarchy, any element placed inside `Layout` is guaranteed to appear on every page of the portfolio — making it the right home for chrome that must never flicker or re-mount during route transitions.
+
+## What Layout Renders
+
+`Layout` returns a single root `div` that fills the screen and layers several elements on top of each other using `z-index` stacking.
+
+<CardGroup cols={2}>
+  <Card title="Ambient Blur Blobs" icon="droplet">
+    Two `fixed`, `pointer-events-none` circles sit at `z-0` behind all content. The first is a teal (`bg-spell/5`) blob at the top-left, animated with `animate-pulse-glow`. The second is a `bg-midnight-lighter` blob at the bottom-right. Both are blurred with `blur-[120px]` / `blur-[100px]` to create the soft, supernatural atmosphere of the grimoire.
+  </Card>
+  <Card title="CursorTrail" icon="wand-magic-sparkles">
+    The `<CursorTrail />` component is rendered above the blobs but below all page content at `z-[9999]`. It attaches to `window` mouse events and renders a particle overlay on a `fixed` canvas with `pointer-events-none` so it never interferes with clicks.
+  </Card>
+  <Card title="MoonPhaseNav" icon="moon">
+    The `<MoonPhaseNav />` sidebar renders as a fixed bottom bar on mobile and a fixed left-side vertical bar on desktop. It appears above the blobs but below the `<main>` content area.
+  </Card>
+  <Card title="Main Content Area" icon="layout-grid">
+    A `<main>` element at `relative z-10` hosts the React Router `<Outlet />`, which renders whichever page component matches the current URL. It spans the full `min-h-screen` and receives responsive padding to clear the navigation bar.
+  </Card>
+</CardGroup>
+
+### Fixed Footer
+
+A fixed `<footer>` sits in the bottom-right corner at `z-40` and is hidden on mobile (`hidden md:block`). It renders the flavour text: **"Brewed with React, bitterness, and bay leaves."** in the cursive grimoire font at 40% parchment opacity. Because the footer has `pointer-events-none`, it never accidentally captures clicks from page content beneath it.
+
+---
+
+## Responsive Behavior
+
+The `<main>` element uses responsive padding to ensure page content is never obscured by the navigation bar, regardless of screen size.
+
+| Breakpoint | Padding Applied | Why |
+|---|---|---|
+| Mobile (default) | `pb-24` | Clears the bottom nav bar that floats above the page |
+| Desktop (`md` and up) | `pb-0 pl-24` | Clears the left-side vertical nav bar; removes bottom padding |
+
+<Note>
+  The `pb-24` / `pl-24` values match the physical footprint of the `MoonPhaseNav` bar at each breakpoint. If you resize the nav, update these padding values in `Layout` to match.
+</Note>
+
+---
+
+## Usage in Routing
+
+`Layout` is designed to be used as the `element` prop of a parent `<Route>` in React Router v6. All page routes are nested inside it as children, ensuring every page is wrapped in the shared shell automatically.
+
+```jsx
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { Layout } from './components/Layout';
+import { Home } from './pages/Home';
+import { About } from './pages/About';
+
+export function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Layout />}>
+          <Route index element={<Home />} />
+          <Route path="about" element={<About />} />
+          {/* ... other routes */}
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  );
+}
+```
+
+When React Router matches a nested route, it renders the matched page component in place of the `<Outlet />` inside `Layout`. The ambient blobs, cursor trail, and nav bar remain mounted and unchanged — only the page content swaps.
+
+---
+
+## Props
+
+`Layout` accepts no props. It is a self-contained, fixed shell that reads nothing from the outside world. All configuration (nav items, cursor behavior, footer text) is defined internally.
+
+<Note>
+  Because `Layout` has no props, it is safe to use directly as a JSX element in the `element` prop of a `<Route>`: `element={<Layout />}`. No additional configuration is needed.
+</Note>

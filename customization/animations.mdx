@@ -1,0 +1,256 @@
+---
+title: "Animations: Framer Motion and CSS Keyframes"
+sidebarTitle: "Animations"
+description: "The Craft uses Framer Motion for route transitions, interactive micro-animations, and entrance effects — plus four custom CSS keyframe animations for ambient motion."
+---
+
+The Craft is a living grimoire — nothing is ever quite still. Motion is layered into the experience at two levels: a JavaScript animation layer driven by Framer Motion handles interactive and entrance effects that respond to user behavior, while a CSS keyframe layer runs continuously in the background, keeping ambient elements like candle flames, glowing rings, and rotating orbs perpetually in motion. Understanding how both systems work — and where they intersect — gives you full control over the portfolio's kinetic personality.
+
+## Two Animation Systems
+
+<CardGroup cols={2}>
+  <Card title="Framer Motion" icon="wand-magic-sparkles">
+    JavaScript-driven. Responds to state, user interaction, and route changes. Handles entrance sequences, hover micro-animations, page transitions, and `AnimatePresence`-managed content swaps.
+  </Card>
+  <Card title="CSS Keyframes" icon="rotate">
+    Declarative and ambient. Runs continuously in the background regardless of user interaction. Applied via utility classes like `.animate-flicker` and `.animate-spin-slow`. Defined entirely in `main.css`.
+  </Card>
+</CardGroup>
+
+Both systems coexist on the same elements — a rotating SVG ring might use `.animate-spin-slow` for its continuous rotation while Framer Motion handles its entrance `opacity` fade-in and hover `scale` response.
+
+---
+
+## CSS Keyframe Animations
+
+Four keyframe animations are defined in `assets/main.css` and exposed as utility classes. Apply them directly in JSX class names.
+
+| Class | Keyframe name | Duration & easing | Purpose |
+|---|---|---|---|
+| `.animate-flicker` | `flicker` | 3s, `infinite alternate` | Candle flame opacity and scale oscillation |
+| `.animate-pulse` | `pulse` | 2s, `cubic-bezier(.4,0,.6,1) infinite` | Generic opacity pulse to 50% |
+| `.animate-pulse-glow` | `pulseGlow` | 2s, `cubic-bezier(.4,0,.6,1) infinite` | Teal `drop-shadow` breathing between 10px and 4px |
+| `.animate-spin-slow` | `spin` | 20s, `linear infinite` | Full 360° slow rotation for ambient ring elements |
+
+### Keyframe definitions
+
+```css
+/* Candle flame — opacity and subtle scale wobble */
+@keyframes flicker {
+  0%, 100% { opacity: 1;   transform: scale(1);    }
+  25%, 75%  { opacity: 0.9; transform: scale(1.02); }
+  50%       { opacity: 0.8; transform: scale(0.98); }
+}
+
+/* Generic opacity fade */
+@keyframes pulse {
+  50% { opacity: 0.5; }
+}
+
+/* Teal glow breathing for SVG/icon elements */
+@keyframes pulseGlow {
+  0%, 100% { opacity: 1;   filter: drop-shadow(0 0 10px #2dd4bf); }
+  50%       { opacity: 0.6; filter: drop-shadow(0 0 4px  #14b8a6); }
+}
+
+/* Continuous full rotation */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+```
+
+---
+
+## Framer Motion Animation Patterns
+
+Framer Motion is used for every animation that needs to respond to application state, route changes, or user input. The following patterns appear consistently throughout The Craft's component tree.
+
+### Page Entrance — Staggered Reveal
+
+Content sections fade and slide up from below when a page mounts, with each item delayed by its position in the list.
+
+```jsx
+// Individual item entrance — delay staggered by index
+<motion.div
+  initial={{ opacity: 0, y: 50 }}
+  animate={{ opacity: 1, y: 0 }}
+  transition={{ duration: 0.6, delay: index * 0.2 }}
+>
+  {/* content */}
+</motion.div>
+```
+
+The `y: 50` initial offset gives a sense of items rising into place rather than simply fading in. Each additional item waits `0.2s` longer, so a list of five items takes one full second to complete its cascade.
+
+---
+
+### Page Transition — Blur Fade via `PageTransition`
+
+Route changes are handled by a dedicated `PageTransition` wrapper component that blurs and fades the outgoing page out before the incoming page blurs and fades in.
+
+```jsx
+// PageTransition component pattern
+<AnimatePresence mode="wait">
+  <motion.div
+    key={routeKey}
+    initial={{ opacity: 0, filter: "blur(10px)", y: 20 }}
+    animate={{ opacity: 1, filter: "blur(0px)",  y: 0  }}
+    exit={{    opacity: 0, filter: "blur(10px)", y: -20 }}
+    transition={{ duration: 0.4 }}
+  >
+    {children}
+  </motion.div>
+</AnimatePresence>
+```
+
+`mode="wait"` ensures the exiting page fully completes its exit before the entering page begins its entrance, preventing two pages from being visible simultaneously.
+
+---
+
+### Card Hover — Scale and De-rotate
+
+Project cards enter with a slight rotation applied, which snaps to `rotate: 0` on hover alongside a gentle scale-up.
+
+```jsx
+<motion.div
+  initial={{ rotate: -1 }}
+  whileHover={{ scale: 1.02, rotate: 0 }}
+  transition={{ type: "spring", stiffness: 300 }}
+>
+  {/* project card */}
+</motion.div>
+```
+
+---
+
+### Pentagram Node — Scale and Pulse Ring
+
+Navigation nodes on the pentagram diagram scale up on hover and emit an expanding ring that fades out.
+
+```jsx
+// Node scale on hover
+<motion.circle
+  whileHover={{ scale: 1.5 }}
+  transition={{ type: "spring", stiffness: 400 }}
+/>
+
+// Expanding ring pulse
+<motion.circle
+  initial={{ scale: 0, opacity: 1 }}
+  animate={{ scale: 2, opacity: 0 }}
+  transition={{ duration: 1, repeat: Infinity }}
+/>
+```
+
+The ring starts at the same size as the node (`scale: 0` relative to its own enlarged size) and expands to `scale: 2` while fading to fully transparent, creating a sonar-like ripple effect.
+
+---
+
+### Ambient Blob — Scale and Opacity Breathing
+
+Large blurred background orbs use a looping scale and opacity animation to give the dark background a sense of slow, living energy.
+
+```jsx
+<motion.div
+  animate={{
+    scale:   [1, 1.05, 1],
+    opacity: [0.5, 0.8, 0.5],
+  }}
+  transition={{
+    duration: 8,
+    repeat: Infinity,
+    ease: "easeInOut",
+  }}
+  className="blur-[120px] bg-spell/30 rounded-full"
+/>
+```
+
+The array syntax `[1, 1.05, 1]` defines a three-keyframe sequence — Framer Motion interpolates between these values across the full `duration`. The blob expands 5 % and brightens to 80 % opacity before contracting back over 8 seconds.
+
+---
+
+### Scrying Mirror — Rotation and Scale Pulse
+
+The decorative scrying mirror element combines a full rotation with a scale pulse over a long 20-second cycle.
+
+```jsx
+<motion.div
+  animate={{
+    rotate: 360,
+    scale:  [1, 1.2, 1],
+  }}
+  transition={{
+    duration: 20,
+    repeat: Infinity,
+    ease: "linear",
+  }}
+/>
+```
+
+---
+
+### `AnimatePresence mode='wait'`
+
+Three distinct UI areas use `AnimatePresence` to coordinate animated content swaps:
+
+<CardGroup cols={3}>
+  <Card title="Testimonials" icon="quote-left">
+    Testimonial quotes swap in and out with `mode="wait"` so only one quote is rendered at a time. The exiting quote fully disappears before the next enters.
+  </Card>
+  <Card title="Work History Panel" icon="briefcase">
+    The detail panel for each work history entry mounts/unmounts with a controlled transition so the layout shift is animated rather than instantaneous.
+  </Card>
+  <Card title="Page-level Routes" icon="arrows-rotate">
+    The top-level `PageTransition` wrapper uses `AnimatePresence` around the router outlet to coordinate full-page blur-fade transitions between routes.
+  </Card>
+</CardGroup>
+
+---
+
+## Reducing Motion
+
+The Craft does not currently include a built-in `prefers-reduced-motion` guard. Users who have enabled reduced motion in their OS accessibility settings will still see all animations. To respect this preference, add the following check wherever you define Framer Motion variants:
+
+```jsx
+const prefersReducedMotion =
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const variants = prefersReducedMotion
+  ? {} // no animation — instant state changes
+  : {
+      initial: { opacity: 0, y: 20 },
+      animate: { opacity: 1, y: 0 },
+    };
+
+// Then use the variants prop:
+<motion.div variants={variants} initial="initial" animate="animate">
+  {/* content */}
+</motion.div>
+```
+
+For CSS keyframe animations, add the following block to `main.css`:
+
+```css
+@media (prefers-reduced-motion: reduce) {
+  .animate-flicker,
+  .animate-pulse,
+  .animate-pulse-glow,
+  .animate-spin-slow {
+    animation: none;
+  }
+}
+```
+
+<Tip>
+  **PageTransition performance on older mobile devices:** The blur-fade route transition uses `filter: blur(10px)` which requires GPU compositing. On lower-powered devices this can cause dropped frames during navigation. If you experience jank, replace the blur in the `PageTransition` component with a simpler opacity-only transition:
+
+  ```jsx
+  // Replace blur-fade with opacity-only for better performance
+  initial={{ opacity: 0 }}
+  animate={{ opacity: 1 }}
+  exit={{    opacity: 0 }}
+  transition={{ duration: 0.3 }}
+  ```
+
+  This removes the compositing cost while preserving the smooth cross-fade between routes.
+</Tip>
